@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk Akun | PPDB SMK Budi Bakti Ciwidey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body text-ink bg-surfaceGray antialiased selection:bg-skySoft selection:text-navy min-h-screen flex flex-col">
+  <header id="siteHeader" class="sticky top-0 z-40 bg-navy text-white transition-shadow duration-200">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between h-16 lg:h-[72px]">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="bbc.png" alt="Logo SMK Budi Bakti Ciwidey" class="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0" />
+          <span class="leading-tight"><span class="block font-heading font-semibold text-sm sm:text-base">SMK Budi Bakti Ciwidey</span><span class="block text-[11px] tracking-wider uppercase text-blue-200">PPDB Tahun Ajaran 2027/2028</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="index.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Beranda</a>
+          <a href="profil.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Profil Sekolah</a>
+          <a href="jurusan.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Jurusan</a>
+          <a href="ppdb.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Informasi PPDB</a>
+          <a id="authNavBtn" href="login.html" class="ml-2 inline-flex items-center gap-1.5 bg-accentGreen hover:bg-accentGreenDark text-white font-heading font-medium text-sm px-4 py-2.5 rounded-xl transition"><i id="authNavIcon" class="bi bi-box-arrow-in-right"></i><span id="authNavText">Login</span></a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-white/90 hover:text-white hover:bg-white/10 transition"><i id="mobileMenuIcon" class="bi bi-list text-2xl"></i></button>
+      </div>
+      <div id="mobileMenuPanel" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Beranda</a>
+        <a href="profil.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Profil Sekolah</a>
+        <a href="jurusan.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Jurusan</a>
+        <a href="ppdb.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Informasi PPDB</a>
+        <div class="pt-2"><a id="authMobileBtn" href="login.html" class="w-full inline-flex items-center justify-center gap-2 bg-accentGreen hover:bg-accentGreenDark text-white font-heading font-medium text-sm px-4 py-2.5 rounded-xl transition"><i id="authMobileIcon" class="bi bi-box-arrow-in-right"></i><span id="authMobileText">Login</span></a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-12 px-5 sm:px-8 flex items-center justify-center">
+    <div class="relative z-10 w-full max-w-md bg-white border border-lineGray rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-skySoft text-brandBlue">Portal PPDB 2027/2028</span>
+        <h1 class="font-heading text-2xl font-bold text-navy pt-1">Masuk Portal Pendaftaran</h1>
+        <p class="text-xs sm:text-sm text-muted">Gunakan email aktif calon siswa untuk masuk dan melanjutkan ke formulir pendaftaran.</p>
+      </div>
+      <div id="pesanErrorAuth" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 items-start gap-2.5">
+        <i class="bi bi-exclamation-circle-fill text-red-600 mt-0.5 shrink-0"></i><span id="teksErrorAuth"></span>
+      </div>
+      <form id="formLoginUI" novalidate class="space-y-4" autocomplete="off">
+        <div><label for="emailLogin" class="block font-heading text-xs font-semibold text-navy mb-1">Email Aktif</label><input id="emailLogin" type="email" autocomplete="off" required placeholder="Masukkan email aktif kamu" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15" /></div>
+        <div><label for="sandiLogin" class="block font-heading text-xs font-semibold text-navy mb-1">Kata Sandi</label><input id="sandiLogin" type="password" autocomplete="new-password" required placeholder="Masukkan kata sandi" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15" /></div>
+        <button type="submit" class="w-full bg-accentGreen hover:bg-accentGreenDark text-white font-heading font-semibold text-sm py-2.5 rounded-xl cursor-pointer transition">Masuk &amp; Lanjut Pendaftaran</button>
+      </form>
+      <p class="text-[11px] sm:text-xs text-muted text-center leading-relaxed">Calon siswa yang belum memiliki email aktif dapat menggunakan email orang tua/wali atau meminta bantuan panitia PPDB.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const formLogin = $('formLoginUI'), boxError = $('pesanErrorAuth'), teksError = $('teksErrorAuth');
+      const typoDomain = new Set([
+        'gmil.com', 'gmal.com', 'gmial.com', 'gamil.com', 'gnail.com', 'gmai.com', 'gmaill.com', 'gmali.com',
+        'yaho.com', 'yhoo.com', 'outlok.com', 'hotmal.com', 'icloud.cm'
+      ]);
+      if ($('emailLogin')) $('emailLogin').value = '';
+      if ($('sandiLogin')) $('sandiLogin').value = '';
+
+      const setError = (msg) => {
+        if (!boxError || !teksError) return;
+        teksError.textContent = msg || '';
+        boxError.classList.toggle('hidden', !msg);
+        boxError.classList.toggle('flex', Boolean(msg));
+      };
+
+      const cekEmailAktif = (val) => {
+        const s = String(val || '').trim().toLowerCase();
+        const parts = s.split('@');
+        if (!s || s.includes(' ') || parts.length !== 2) {
+          return { ok: false, msg: 'Email Anda salah. Masukkan email aktif yang benar.' };
+        }
+        const nama = parts[0];
+        const domain = parts[1];
+        const pecahDomain = domain.split('.');
+        const akhiran = pecahDomain[pecahDomain.length - 1] || '';
+        if (!nama || !domain.includes('.') || typoDomain.has(domain) || akhiran.length < 2) {
+          return { ok: false, msg: 'Email Anda salah atau belum sesuai. Periksa kembali penulisan email aktif Anda.' };
+        }
+        return { ok: true, email: s };
+      };
+
+      formLogin?.addEventListener('submit', (e) => {
+        e.preventDefault(); setError('');
+        const emailEl = $('emailLogin'), sandiEl = $('sandiLogin');
+        const cek = cekEmailAktif(emailEl?.value);
+        if (!cek.ok) return setError(cek.msg), emailEl?.focus();
+        if (!(sandiEl?.value || '').trim()) return setError('Kata sandi wajib diisi.'), sandiEl?.focus();
+        if (window.PPDB_BBC?.bacaDB && window.PPDB_BBC?.tulisDB) {
+          const db = window.PPDB_BBC.bacaDB();
+          db.role = 'siswa'; db.akunAktif = { nama: 'Calon Siswa', email: cek.email, tipe: 'siswa' };
+          window.PPDB_BBC.tulisDB(db);
+          window.PPDB_BBC.sinkronTombolAuthNavbar?.();
+        }
+        location.href = 'pendaftaran.html';
+      });
+    })();
+  </script>
+</body>
+</html>

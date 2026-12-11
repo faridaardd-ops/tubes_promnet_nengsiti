@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pendaftaran PPDB | SMK Budi Bakti Ciwidey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body class="font-body text-ink bg-surfaceGray antialiased selection:bg-skySoft selection:text-navy min-h-screen flex flex-col">
+  <header id="siteHeader" class="sticky top-0 z-40 bg-navy text-white transition-shadow duration-200">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between h-16 lg:h-[72px]">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="bbc.png" alt="Logo SMK Budi Bakti Ciwidey" class="w-10 h-10 object-contain shrink-0" />
+          <span class="leading-tight"><span class="block font-heading font-semibold text-sm sm:text-base">SMK Budi Bakti Ciwidey</span><span class="block text-[11px] tracking-wider uppercase text-blue-200">PPDB Tahun Ajaran 2027/2028</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="index.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Beranda</a>
+          <a href="profil.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Profil Sekolah</a>
+          <a href="jurusan.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Jurusan</a>
+          <a href="ppdb.html" class="nav-link-item px-3.5 py-2 rounded-lg font-heading font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition">Informasi PPDB</a>
+          <a id="authNavBtn" href="login.html" class="ml-2 inline-flex items-center gap-1.5 bg-accentGreen hover:bg-accentGreenDark text-white font-heading font-medium text-sm px-4 py-2.5 rounded-xl transition"><i id="authNavIcon" class="bi bi-box-arrow-in-right"></i><span id="authNavText">Login</span></a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-white/90 hover:text-white hover:bg-white/10 transition"><i id="mobileMenuIcon" class="bi bi-list text-2xl"></i></button>
+      </div>
+      <div id="mobileMenuPanel" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Beranda</a>
+        <a href="profil.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Profil Sekolah</a>
+        <a href="jurusan.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Jurusan</a>
+        <a href="ppdb.html" class="block px-3.5 py-2.5 rounded-xl font-heading font-medium text-sm text-white/85 hover:bg-white/10">Informasi PPDB</a>
+        <div class="pt-2"><a id="authMobileBtn" href="login.html" class="w-full inline-flex items-center justify-center gap-2 bg-accentGreen hover:bg-accentGreenDark text-white font-heading font-medium text-sm px-4 py-2.5 rounded-xl transition"><i id="authMobileIcon" class="bi bi-box-arrow-in-right"></i><span id="authMobileText">Login</span></a></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-navy text-white py-9 px-5 sm:px-8">
+    <div class="max-w-4xl mx-auto">
+      <span class="block text-xs font-semibold uppercase tracking-wider text-blue-200">Calon Siswa · SMK Budi Bakti Ciwidey</span>
+      <h1 class="font-heading text-2xl sm:text-3xl font-bold mt-1">Formulir Pendaftaran PPDB</h1>
+      <p class="text-sm text-blue-100 mt-1">Lengkapi seluruh data dan pilih berkas wajib pada tombol Choose File. Setelah dikirim dan bukti PDF diunduh, hubungi WhatsApp panitia untuk informasi tahap selanjutnya.</p>
+    </div>
+  </section>
+
+  <main class="flex-1 py-10 px-5 sm:px-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <div id="peringatanWajibLogin" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6 shadow-card space-y-3">
+        <div class="flex items-start gap-3">
+          <i class="bi bi-lock-fill text-amber-700 text-xl mt-0.5"></i>
+          <div class="space-y-1">
+            <h2 class="font-heading text-base sm:text-lg font-bold text-navy">Silakan Login Terlebih Dahulu</h2>
+            <p class="text-xs sm:text-sm text-ink leading-relaxed">Formulir pendaftaran dikunci untuk akun yang belum masuk. Silakan login atau daftar akun terlebih dahulu agar dapat mengisi formulir pendaftaran.</p>
+          </div>
+        </div>
+        <div class="pt-1"><a href="login.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandBlue hover:bg-navy text-white font-heading text-xs sm:text-sm font-semibold transition"><i class="bi bi-box-arrow-in-right"></i><span>Ke Halaman Login</span></a></div>
+      </div>
+
+      <form id="formPendaftaranPPDB" novalidate class="bg-white border border-lineGray rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
+        <div id="pesanValidasiForm" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 space-y-1.5">
+          <p class="font-heading font-semibold flex items-center gap-2"><i class="bi bi-exclamation-triangle-fill"></i><span>Formulir belum dapat dikirim, lengkapi bagian berikut terlebih dahulu:</span></p>
+          <ul id="daftarErrorForm" class="list-disc pl-5 text-xs sm:text-sm space-y-1"></ul>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div><label for="namaLengkap" class="block font-heading text-xs font-semibold text-navy mb-1.5">Nama Lengkap *</label><input id="namaLengkap" type="text" required placeholder="Masukkan nama lengkap" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div><label for="nisnSiswa" class="block font-heading text-xs font-semibold text-navy mb-1.5">NISN *</label><input id="nisnSiswa" type="text" required placeholder="Contoh: 0091234567" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div><label for="asalSekolah" class="block font-heading text-xs font-semibold text-navy mb-1.5">Asal Sekolah (SMP/MTs) *</label><input id="asalSekolah" type="text" required placeholder="Contoh: SMPN 1 Ciwidey" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div><label for="noHpSiswa" class="block font-heading text-xs font-semibold text-navy mb-1.5">No. HP / WhatsApp *</label><input id="noHpSiswa" type="tel" required placeholder="08xxxxxxxxxxx" class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div>
+            <label for="jurusanPertama" class="block font-heading text-xs font-semibold text-navy mb-1.5">Jurusan Pilihan Pertama *</label>
+            <select id="jurusanPertama" required class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed">
+              <option value="Bisnis Daring dan Pemasaran (BDP)">Bisnis Daring dan Pemasaran (BDP)</option>
+              <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+            </select>
+          </div>
+          <div>
+            <label for="jurusanKedua" class="block font-heading text-xs font-semibold text-navy mb-1.5">Jurusan Pilihan Kedua *</label>
+            <select id="jurusanKedua" required class="w-full rounded-xl border border-lineGray px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-brandBlue focus:ring-4 focus:ring-brandBlue/15 disabled:bg-surfaceGray disabled:opacity-65 disabled:cursor-not-allowed">
+              <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
+              <option value="Bisnis Daring dan Pemasaran (BDP)">Bisnis Daring dan Pemasaran (BDP)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div class="rounded-xl bg-skySoft/60 border border-skyLine p-4"><label for="berkasKK" class="block font-heading text-xs font-semibold text-navy mb-1.5">Kartu Keluarga (KK) *</label><input id="berkasKK" type="file" required accept=".pdf,.jpg,.jpeg,.png" class="block w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-lineGray file:bg-white file:text-xs file:font-semibold file:text-ink disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div class="rounded-xl bg-skySoft/60 border border-skyLine p-4"><label for="berkasRapor" class="block font-heading text-xs font-semibold text-navy mb-1.5">Rapor / Ijazah / SKL *</label><input id="berkasRapor" type="file" required accept=".pdf,.jpg,.jpeg,.png" class="block w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-lineGray file:bg-white file:text-xs file:font-semibold file:text-ink disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div class="rounded-xl bg-skySoft/60 border border-skyLine p-4"><label for="berkasAkta" class="block font-heading text-xs font-semibold text-navy mb-1.5">Akta Kelahiran *</label><input id="berkasAkta" type="file" required accept=".pdf,.jpg,.jpeg,.png" class="block w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-lineGray file:bg-white file:text-xs file:font-semibold file:text-ink disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+          <div class="rounded-xl bg-skySoft/60 border border-skyLine p-4"><label for="berkasFoto" class="block font-heading text-xs font-semibold text-navy mb-1.5">Pas Foto 3x4 *</label><input id="berkasFoto" type="file" required accept=".jpg,.jpeg,.png" class="block w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-lineGray file:bg-white file:text-xs file:font-semibold file:text-ink disabled:opacity-65 disabled:cursor-not-allowed" /></div>
+        </div>
+        <div class="flex justify-end pt-2"><button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accentGreen hover:bg-accentGreenDark text-white font-heading text-sm font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"><i class="bi bi-check2-circle"></i>Kirim Pendaftaran</button></div>
+      </form>
+
+      <section id="buktiPendaftaranCard" class="hidden bg-white border border-lineGray rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
+        <div id="areaKontenBuktiPdf" class="space-y-6 bg-white p-2 rounded-xl">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-lineGray">
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-2 rounded-full w-fit bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"><i class="bi bi-patch-check-fill text-emerald-600"></i>Data Tersimpan · Bukti Pendaftaran Siap Diunduh</span>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-navy mt-2.5">Bukti Pendaftaran PPDB 2027/2028</h2>
+              <p class="text-xs sm:text-sm text-muted">SMK Budi Bakti Ciwidey · Jl. Babakan Tiga No.82, Ciwidey, Kab. Bandung</p>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="block text-[11px] uppercase tracking-wider font-semibold text-muted">Nomor Pendaftaran</span>
+              <span id="buktiNoDaftar" class="font-heading text-lg sm:text-xl font-bold text-brandBlue">BBC-2027-001</span>
+              <span id="buktiTanggal" class="block text-xs text-muted mt-0.5">-</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">Nama Lengkap</span><span id="buktiNama" class="font-semibold text-navy">-</span></div>
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">NISN</span><span id="buktiNisn" class="font-semibold text-navy">-</span></div>
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">Asal Sekolah</span><span id="buktiAsalSekolah" class="font-semibold text-navy">-</span></div>
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">No. HP / WhatsApp</span><span id="buktiNoHp" class="font-semibold text-navy">-</span></div>
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">Jurusan Pilihan Pertama</span><span id="buktiJurusan1" class="font-semibold text-navy">-</span></div>
+            <div class="p-3.5 rounded-xl bg-surfaceGray"><span class="block text-xs text-muted">Jurusan Pilihan Kedua</span><span id="buktiJurusan2" class="font-semibold text-navy">-</span></div>
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-skySoft/50 border border-skyLine"><span class="block text-xs text-muted mb-1">Kelengkapan Berkas Terlampir</span><span id="buktiBerkas" class="text-xs sm:text-sm font-medium text-ink">-</span></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-lineGray">
+          <button id="btnDaftarLagi" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-lineGray hover:bg-surfaceGray font-heading text-xs sm:text-sm font-semibold text-ink cursor-pointer transition"><i class="bi bi-pencil-square"></i>Isi / Ubah Formulir</button>
+          <button id="btnUnduhBuktiPdf" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-navy text-white font-heading text-xs sm:text-sm font-semibold cursor-pointer transition"><i class="bi bi-download"></i><span>Unduh Bukti (PDF)</span></button>
+        </div>
+        <div id="kontakWaOtomatisBox" class="hidden rounded-2xl border border-emerald-200 bg-greenSoft/65 p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-accentGreenDark">Bukti Pendaftaran PDF Berhasil Diunduh</span>
+              <h3 class="font-heading text-base sm:text-lg font-bold text-navy mt-0.5">Lanjutkan Informasi Berikutnya via WhatsApp Panitia</h3>
+            </div>
+            <span id="noWaPanitiaLabel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-200 font-heading text-xs sm:text-sm font-bold text-navy"><i class="bi bi-whatsapp text-accentGreenDark"></i>+62 812-3066-0136</span>
+          </div>
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">Simpan nomor WhatsApp panitia di atas atau klik tombol di bawah untuk mengirim pesan otomatis beserta nomor pendaftaran kamu agar mendapat informasi tahap selanjutnya.</p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a id="btnLinkWaPanitia" href="https://wa.me/6281230660136" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accentGreen hover:bg-accentGreenDark text-white font-heading text-xs sm:text-sm font-semibold transition"><i class="bi bi-whatsapp"></i>Chat WhatsApp Panitia</a>
+            <button id="btnSalinWaPanitia" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-skySoft text-navy border border-lineGray font-heading text-xs sm:text-sm font-semibold cursor-pointer transition"><i class="bi bi-clipboard"></i><span>Salin Nomor WA</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const WA_INTL = '6281234567890', WA_TAMPIL = '+62 812-3456-7890', $ = (id) => document.getElementById(id);
+      const form = $('formPendaftaranPPDB'), pesanValidasi = $('pesanValidasiForm'), daftarError = $('daftarErrorForm'), peringatanLogin = $('peringatanWajibLogin');
+      const cardBukti = $('buktiPendaftaranCard'), areaBuktiPdf = $('areaKontenBuktiPdf'), btnUnduhPdf = $('btnUnduhBuktiPdf');
+      const waBox = $('kontakWaOtomatisBox'), waLabel = $('noWaPanitiaLabel'), waLink = $('btnLinkWaPanitia'), btnSalinWa = $('btnSalinWaPanitia');
+      const berkasWajib = [['Kartu Keluarga (KK)', $('berkasKK')], ['Rapor / Ijazah / SKL', $('berkasRapor')], ['Akta Kelahiran', $('berkasAkta')], ['Pas Foto 3x4', $('berkasFoto')]];
+      let dataAktif = null;
+
+      const cekAksesLogin = () => {
+        const ok = Boolean(window.PPDB_BBC?.cekSudahLogin?.());
+        form?.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => { el.disabled = !ok; });
+        peringatanLogin?.classList.toggle('hidden', ok);
+        return ok;
+      };
+
+      const validasi = () => {
+        const errs = [], fields = [['namaLengkap', 'Nama lengkap calon siswa'], ['nisnSiswa', 'NISN calon siswa'], ['asalSekolah', 'Asal sekolah (SMP/MTs)'], ['noHpSiswa', 'No. HP / WhatsApp'], ['jurusanPertama', 'Jurusan pilihan pertama'], ['jurusanKedua', 'Jurusan pilihan kedua']];
+        fields.forEach(([id, lbl]) => { if (!$(id)?.value.trim()) errs.push(`${lbl} wajib diisi.`); });
+        berkasWajib.forEach(([lbl, el]) => { if (!el?.files?.length) errs.push(`Berkas ${lbl} wajib dipilih melalui tombol Choose File.`); });
+        return errs;
+      };
+
+      const tampilkanBukti = (d) => {
+        $('buktiNoDaftar').textContent = d.noPendaftaran; $('buktiTanggal').textContent = `Terdaftar: ${d.tanggalDaftar}`;
+        $('buktiNama').textContent = d.namaLengkap; $('buktiNisn').textContent = d.nisn; $('buktiAsalSekolah').textContent = d.asalSekolah;
+        $('buktiNoHp').textContent = d.noHp; $('buktiJurusan1').textContent = d.jurusan1; $('buktiJurusan2').textContent = d.jurusan2; $('buktiBerkas').textContent = d.berkas;
+        waBox?.classList.add('hidden'); cardBukti?.classList.remove('hidden'); cardBukti?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      const simpanStorage = (d) => {
+        try {
+          localStorage.setItem('ppdb_bbc_bukti_terakhir', JSON.stringify(d));
+          if (window.PPDB_BBC?.bacaDB && window.PPDB_BBC?.tulisDB) {
+            const db = window.PPDB_BBC.bacaDB();
+            db.pendaftarTerakhir = d; db.pendaftar = Array.isArray(db.pendaftar) ? db.pendaftar : []; db.pendaftar.unshift(d);
+            window.PPDB_BBC.tulisDB(db);
+          }
+        } catch (err) { console.error(err); }
+      };
+
+      const munculkanWa = (d) => {
+        if (!waBox || !d) return;
+        waLabel.innerHTML = `<i class="bi bi-whatsapp text-accentGreenDark"></i>${WA_TAMPIL}`;
+        const msg = encodeURIComponent(`Halo Panitia PPDB SMK Budi Bakti Ciwidey, saya sudah mengunduh bukti pendaftaran PDF.\nNo. Pendaftaran: ${d.noPendaftaran}\nNama: ${d.namaLengkap}\nNISN: ${d.nisn}\nAsal Sekolah: ${d.asalSekolah}\nJurusan 1: ${d.jurusan1}\nJurusan 2: ${d.jurusan2}\nMohon informasi tahap selanjutnya.`);
+        waLink.href = `https://wa.me/${WA_INTL}?text=${msg}`;
+        waBox.classList.remove('hidden'); waBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+
+      const unduhPdf = async (d) => {
+        if (!d) return;
+        if (window.html2canvas && window.jspdf?.jsPDF && areaBuktiPdf) {
+          try {
+            const canvas = await window.html2canvas(areaBuktiPdf, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const w = pdf.internal.pageSize.getWidth() - 24, h = (canvas.height * w) / canvas.width;
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 12, 14, w, h);
+            pdf.save(`Bukti-PPDB-${d.noPendaftaran}.pdf`);
+            munculkanWa(d); return;
+          } catch (err) { console.error(err); }
+        }
+        const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+        const lines = ['BUKTI PENDAFTARAN PPDB TA 2027/2028 - SMK BUDI BAKTI CIWIDEY', `No. Daftar: ${d.noPendaftaran} | ${d.tanggalDaftar}`, `Nama: ${d.namaLengkap} | NISN: ${d.nisn}`, `Asal Sekolah: ${d.asalSekolah} | WA: ${d.noHp}`, `Jurusan 1: ${d.jurusan1}`, `Jurusan 2: ${d.jurusan2}`, `Berkas: ${d.berkas}`, `WA Panitia: ${WA_TAMPIL}`];
+        const stream = ['BT', '/F1 11 Tf', '50 750 Td', '18 TL', ...lines.map((l, i) => `${i ? 'T* ' : ''}(${esc(l)}) Tj`), 'ET'].join('\n');
+        const objs = ['1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj', '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj', '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj', '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj', `5 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`];
+        let pdfStr = '%PDF-1.4\n'; const offs = [0];
+        objs.forEach((o) => { offs.push(pdfStr.length); pdfStr += o + '\n'; });
+        const xref = pdfStr.length; pdfStr += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.slice(1).map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('') + `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+        const url = URL.createObjectURL(new Blob([pdfStr], { type: 'application/pdf' })), a = document.createElement('a');
+        a.href = url; a.download = `Bukti-PPDB-${d.noPendaftaran}.pdf`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        munculkanWa(d);
+      };
+
+      cekAksesLogin();
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!cekAksesLogin()) return;
+        const errs = validasi();
+        if (errs.length) {
+          daftarError.innerHTML = errs.map((x) => `<li>${x}</li>`).join('');
+          pesanValidasi.classList.remove('hidden'); pesanValidasi.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return;
+        }
+        pesanValidasi.classList.add('hidden'); daftarError.innerHTML = '';
+        dataAktif = {
+          noPendaftaran: `BBC-2027-${Math.floor(100 + Math.random() * 900)}`,
+          tanggalDaftar: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          namaLengkap: $('namaLengkap').value.trim(), nisn: $('nisnSiswa').value.trim(),
+          asalSekolah: $('asalSekolah').value.trim(), noHp: $('noHpSiswa').value.trim(),
+          jurusan1: $('jurusanPertama').value, jurusan2: $('jurusanKedua').value,
+          berkas: berkasWajib.map(([lbl, el]) => `${lbl} (${el.files[0].name})`).join(', ')
+        };
+        simpanStorage(dataAktif); tampilkanBukti(dataAktif);
+      });
+      btnUnduhPdf?.addEventListener('click', async () => {
+        if (!dataAktif) return;
+        btnUnduhPdf.disabled = true; const awal = btnUnduhPdf.innerHTML;
+        btnUnduhPdf.innerHTML = `<i class="bi bi-hourglass-split"></i><span>Menyiapkan PDF...</span>`;
+        try { await unduhPdf(dataAktif); } finally { btnUnduhPdf.disabled = false; btnUnduhPdf.innerHTML = awal; }
+      });
+      btnSalinWa?.addEventListener('click', () => navigator.clipboard?.writeText(WA_TAMPIL).then(() => {
+        btnSalinWa.innerHTML = `<i class="bi bi-check2"></i><span>Nomor Tersalin</span>`;
+      }));
+      $('btnDaftarLagi')?.addEventListener('click', () => { cardBukti.classList.add('hidden'); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    })();
+  </script>
+</body>
+</html>
